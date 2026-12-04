@@ -13,7 +13,9 @@
 // candle's future, never any other asset's future):
 //   - the last 64 closes are flat: the 64-close return is within +/-1.5%.
 //     Before 65 closes exist the return is unknown, which counts as flat.
-//   - the current close is within 0.5% of the lowest of those 64 closes.
+//   - the current close is within 0.75% of the lowest of those 64 closes:
+//     close enough to be the low, without waiting for a near-exact retest
+//     that may only arrive after the price has drifted up.
 //   - or, as a backstop, step 160 arrives (about 40 hours in) and the
 //     asset is still unbought, so the bot never sits in cash all window.
 //
@@ -73,7 +75,7 @@ const HOLD = { action: 'hold' } as const;
 /** Flat-base window: 64 closes = 16 hours. Backstop step: about 40 hours in. */
 const BASE_N = 64;
 const BASE_FLAT_PCT = 1.5;
-const BASE_NEAR_LOW_PCT = 0.5;
+const BASE_NEAR_LOW_PCT = 0.75;
 const BACKSTOP_STEP = 160;
 
 /** Target weight of total holdings per asset, in percent. SOL is 0: never bought. */

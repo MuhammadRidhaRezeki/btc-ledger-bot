@@ -28,8 +28,11 @@ Buy when both hold, evaluated on closes already seen:
 
 1. **Flat base** — the 64-close (16-hour) return is within ±1.5%.
    Before 65 closes exist the return is unknown, which counts as flat.
-2. **At the base low** — the current close is within 0.5% of the lowest
-   of the last 64 closes.
+2. **At the base low** — the current close is within 0.75% of the lowest
+   of the last 64 closes. The band is deliberately wider than a near-exact
+   touch: on the practice window the 0.5% band made RAY wait for a retest
+   that only arrived 11 steps later at a higher price, while 0.75% buys
+   the low when it first appears.
 
 Or as a backstop: at step 160 (about 40 hours in) the asset is bought
 whatever the base looks like, so the bot never sits in cash all window.
@@ -71,9 +74,9 @@ same lines in give the same decisions out.
 Run through the kit's own replay engine on the practice dataset
 (`dataset/`, 288 steps, 2026-12-01T00:15Z–2026-12-04T00:00Z):
 
-- **Score: 1,080,633,155,477 pBTC** (final 1.1005 BTC × (1 − 0.0180))
-- Final BTC: 1.1005, worst drawdown: 1.80%, filled trades: 2
-  (buy ETH 65% at step 64, buy RAY 35% at step 102)
+- **Score: 1,081,339,128,623 pBTC** (final 1.1012 BTC × (1 − 0.0180))
+- Final BTC: 1.1012, worst drawdown: 1.80%, filled trades: 2
+  (buy ETH 65% at step 64, buy RAY 35% at step 91)
 - For comparison: buy-and-hold ETH alone scores 1,068,867,639,025;
   the live dev leaderboard's rank 3 sits at 1,083,676,671,912. This entry
   lands just under that line on practice — the best of ~110 variants
